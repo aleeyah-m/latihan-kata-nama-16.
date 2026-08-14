@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Kata Nama Terbitan — เบิ้ง 16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#1E3A4C;
+    --indigo-deep:#132833;
+    --gold:#C89B3C;
+    --gold-soft:#E4C878;
+    --cream:#F5F0E1;
+    --cream-card:#FBF8EF;
+    --coral:#D65F4C;
+    --coral-soft:#F3D9D3;
+    --green:#4F7756;
+    --green-soft:#DCE7D8;
+    --amber-soft:#F2E4C4;
+    --ink:#24313A;
+    --ink-soft:#5B6B72;
+    --line:#D9D0B8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:40px 20px 100px;}
+
+  /* ---- Header ---- */
+  header{
+    position:relative;
+    background:var(--indigo);
+    color:var(--cream);
+    border-radius:20px;
+    padding:36px 32px;
+    margin-bottom:36px;
+    overflow:hidden;
+  }
+  header::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(200,155,60,0.08) 0 2px, transparent 2px 22px),
+      repeating-linear-gradient(25deg, rgba(200,155,60,0.06) 0 2px, transparent 2px 22px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    position:relative;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(28px,5vw,38px);
+    margin:8px 0 6px;
+    position:relative;
+    line-height:1.15;
+  }
+  header p{
+    margin:0;
+    color:#C9D6DC;
+    font-size:14.5px;
+    max-width:56ch;
+    position:relative;
+  }
+  .instructions{
+    position:relative;
+    margin-top:18px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(228,200,120,0.3);
+    border-radius:14px;
+    padding:18px 20px 16px;
+  }
+  .instructions-title{
+    margin:0 0 10px;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:16px;
+    color:var(--gold-soft);
+  }
+  .instructions ol{
+    margin:0;
+    padding-left:20px;
+    color:#D6E0E5;
+    font-size:13.5px;
+    line-height:1.65;
+  }
+  .instructions ol > li{margin-bottom:8px;}
+  .instructions ol > li:last-child{margin-bottom:0;}
+  .instructions b{color:var(--gold-soft); font-weight:600;}
+  .instructions ul{
+    margin:6px 0 0;
+    padding-left:18px;
+  }
+  .instructions ul li{margin-bottom:4px;}
+
+  .progress-row{
+    position:relative;
+    margin-top:24px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .progress-track{
+    flex:1;
+    height:8px;
+    border-radius:99px;
+    background:rgba(255,255,255,0.14);
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--gold),var(--gold-soft));
+    border-radius:99px;
+    transition:width .5s cubic-bezier(.4,1.4,.6,1);
+  }
+  .progress-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--gold-soft);
+    white-space:nowrap;
+  }
+
+  /* ---- Legend ---- */
+  .legend{
+    background:var(--cream-card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 22px;
+    margin-bottom:32px;
+  }
+  .legend summary{
+    cursor:pointer;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:16px;
+    color:var(--indigo);
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .legend summary::-webkit-details-marker{display:none;}
+  .legend summary::after{
+    content:"↓ ดูกฎการเปลี่ยนเสียง";
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:500;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .legend[open] summary::after{content:"↑ ซ่อนกฎ";}
+  .legend-grid{
+    margin-top:16px;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  .legend-item{
+    display:grid;
+    grid-template-columns:76px 1fr;
+    gap:12px;
+    align-items:baseline;
+    font-size:13.5px;
+    padding:8px 10px;
+    border-radius:10px;
+    background:rgba(30,58,76,0.03);
+  }
+  .legend-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    color:var(--indigo);
+    background:var(--amber-soft);
+    border-radius:6px;
+    padding:2px 6px;
+    text-align:center;
+    font-size:12.5px;
+  }
+  .legend-item b{color:var(--indigo);}
+  .legend-item span.th{color:var(--ink-soft);}
+
+  /* ---- Thread / cards ---- */
+  .thread{position:relative;}
+  .thread::before{
+    content:"";
+    position:absolute;
+    left:23px;
+    top:8px;
+    bottom:8px;
+    width:2px;
+    background:repeating-linear-gradient(var(--line), var(--line) 6px, transparent 6px, transparent 11px);
+    z-index:0;
+  }
+  .card{
+    position:relative;
+    z-index:1;
+    display:flex;
+    gap:16px;
+    margin-bottom:18px;
+  }
+  .node{
+    flex:0 0 48px;
+    height:48px;
+    border-radius:50%;
+    background:var(--cream-card);
+    border:2px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    color:var(--ink-soft);
+    transition:all .3s ease;
+    margin-top:6px;
+  }
+  .card.correct .node{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:var(--indigo-deep);
+  }
+  .card-body{
+    flex:1;
+    background:var(--cream-card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 22px;
+    transition:border-color .3s ease;
+  }
+  .card.correct .card-body{border-color:var(--gold);}
+
+  .q-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .q-word{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .q-word .root{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:22px;
+    color:var(--indigo);
+  }
+  .q-word .meaning{
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .type-chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    padding:3px 9px;
+    border-radius:99px;
+    background:var(--amber-soft);
+    color:var(--indigo);
+    white-space:nowrap;
+  }
+
+  .answer-row{
+    display:flex;
+    gap:10px;
+    margin-bottom:4px;
+  }
+  input[type="text"]{
+    flex:1;
+    padding:11px 14px;
+    border-radius:10px;
+    border:1.5px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:15px;
+    background:#fff;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .2s;
+  }
+  input[type="text"]:focus{border-color:var(--indigo);}
+  input[type="text"].fb-green{border-color:var(--green);background:var(--green-soft);}
+  input[type="text"].fb-yellow{border-color:var(--gold);background:var(--amber-soft);}
+  input[type="text"].fb-red{border-color:var(--coral);background:var(--coral-soft);}
+
+  button.check{
+    padding:11px 18px;
+    border-radius:10px;
+    border:none;
+    background:var(--indigo);
+    color:var(--cream);
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    transition:background .2s;
+    white-space:nowrap;
+  }
+  button.check:hover{background:var(--indigo-deep);}
+  button.hint{
+    background:none;
+    border:none;
+    color:var(--ink-soft);
+    font-size:12.5px;
+    text-decoration:underline;
+    cursor:pointer;
+    padding:4px 0;
+    font-family:'Plus Jakarta Sans',sans-serif;
+  }
+
+  .feedback{
+    margin-top:12px;
+    border-radius:12px;
+    padding:14px 16px;
+    font-size:14px;
+    line-height:1.55;
+    display:none;
+  }
+  .feedback.show{display:block; animation:pop .25s ease;}
+  @keyframes pop{from{opacity:0; transform:translateY(-4px);} to{opacity:1; transform:translateY(0);}}
+  .feedback.green{background:var(--green-soft); color:#2E4A33;}
+  .feedback.yellow{background:var(--amber-soft); color:#5C4818;}
+  .feedback.red{background:var(--coral-soft); color:#7A2D22;}
+  .feedback .tag{font-weight:700; margin-bottom:4px; display:block;}
+  .feedback .formula{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    margin-top:8px;
+    padding:8px 10px;
+    background:rgba(255,255,255,0.55);
+    border-radius:8px;
+    display:inline-block;
+  }
+
+  /* ---- Summary ---- */
+  .summary{
+    margin-top:36px;
+    background:var(--indigo);
+    color:var(--cream);
+    border-radius:20px;
+    padding:32px;
+    text-align:center;
+    display:none;
+  }
+  .summary.show{display:block; animation:pop .4s ease;}
+  .summary h2{
+    font-family:'Fraunces', serif;
+    font-size:26px;
+    margin:0 0 8px;
+    color:var(--gold-soft);
+  }
+  .summary p{margin:0; color:#C9D6DC; font-size:14.5px;}
+  .summary .score{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:38px;
+    color:var(--gold);
+    margin:10px 0;
+  }
+  .reset-btn{
+    margin-top:18px;
+    background:var(--gold);
+    color:var(--indigo-deep);
+    border:none;
+    padding:10px 22px;
+    border-radius:99px;
+    font-weight:700;
+    cursor:pointer;
+    font-family:'Plus Jakarta Sans',sans-serif;
+  }
+
+  @media (max-width:520px){
+    .card{gap:10px;}
+    .node{flex:0 0 36px;height:36px;font-size:12px;margin-top:4px;}
+    .thread::before{left:17px;}
+    .card-body{padding:16px;}
+    .answer-row{flex-direction:column;}
+    button.check{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Latihan 16 · Kata Nama Terbitan · ม.26</div>
+    <h1>Menenun Kata:<br>จากรากศัพท์สู่คำนาม</h1>
+    <div class="instructions">
+      <p class="instructions-title">📋 คำชี้แจง</p>
+      <ol>
+        <li>โจทย์แต่ละข้อเป็น <b>Kata Dasar</b> (รากศัพท์ภาษามลายู) ให้เติมหน่วยคำเติม (imbuhan) <b>pe- / peN- (peng-, pem-, pen-)</b> หรือ <b>ke-...-an</b> ให้ถูกต้อง เพื่อสร้างเป็น <b>Kata Nama Terbitan</b> (คำนามที่มาจากการเติมหน่วยคำ)</li>
+        <li>พิมพ์คำตอบในช่องว่างของแต่ละข้อ แล้วกดปุ่ม <b>"ตรวจคำตอบ"</b> หรือกด Enter — ตอบผิดกี่ครั้งก็แก้ไขและตรวจใหม่ได้ ไม่จำกัดจำนวนครั้ง</li>
+        <li>ระบบจะให้ผลตรวจเป็น 3 ระดับ:
+          <ul>
+            <li>🟢 <b>เขียว</b> = ถูกต้อง พร้อมสรุปการเชื่อมโยง รากศัพท์ → หน่วยคำเติม → คำนามตริตาน → ความหมาย</li>
+            <li>🟡 <b>เหลือง</b> = มาถูกทางแล้ว แต่การเปลี่ยนเสียง (nasalisasi) ยังไม่ตรง ให้อ่านคำอธิบายแล้วลองแก้ไข</li>
+            <li>🔴 <b>แดง</b> = ยังไม่ถูกต้อง ระบบจะแสดงวิธีประกอบคำที่ถูกต้องให้ทั้งหมด</li>
+          </ul>
+        </li>
+        <li>หากติดขัด กดปุ่ม <b>"💡 ต้องการคำใบ้?"</b> เพื่อดูกฎการเปลี่ยนเสียงเฉพาะข้อนั้นก่อนตอบ หรือเปิดแผง <b>"กฎการเปลี่ยนเสียง"</b> ด้านล่างเพื่อทบทวนภาพรวมทั้งหมดก่อนเริ่มทำ</li>
+        <li>ทำให้ครบทั้ง 12 ข้อ (ตอบถูกทุกข้อ) เพื่อดูสรุปคะแนนท้ายแบบฝึกหัด — สามารถกด <b>"เริ่มใหม่อีกครั้ง"</b> เพื่อฝึกซ้ำได้ตลอดเวลา</li>
+      </ol>
+    </div>
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">0 / 12 ถูกต้อง</div>
+    </div>
+  </header>
+
+  <details class="legend">
+    <summary>กฎการเปลี่ยนเสียง (Peraturan Imbuhan)</summary>
+    <div class="legend-grid">
+      <div class="legend-item"><span class="legend-tag">peng-</span><span><b>สระ / k</b> — ajar → peng<u>ajar</u>, guna → peng<u>guna</u> <span class="th">(k มักหายไปเมื่อเติม peng-)</span></span></div>
+      <div class="legend-item"><span class="legend-tag">pem-</span><span><b>b</b> (เสียงก้อง คงตัวไว้) — baca → pem<u>baca</u>, didik ใช้ pen- แทน <span class="th">(b, d, g เสียงก้อง จะไม่หลุดหาย)</span></span></div>
+      <div class="legend-item"><span class="legend-tag">pen-</span><span><b>d</b> — didik → pen<u>didik</u></span></div>
+      <div class="legend-item"><span class="legend-tag">pe-</span><span><b>m, n, l, r, w, y</b> (เสียงนาสิก/ลิ้นสั่นอยู่แล้ว) — makan → pe<u>makan</u>, lukis → pe<u>lukis</u></span></div>
+      <div class="legend-item"><span class="legend-tag">pe- (ยกเว้น)</span><span>kerja → pe<u>kerja</u>, kebun → pe<u>kebun</u> <span class="th">— คำยกเว้นทางประวัติศาสตร์ ไม่ใช้ peng- ทั้งที่ขึ้นต้นด้วย k</span></span></div>
+      <div class="legend-item"><span class="legend-tag">ke-...-an</span><span>คำคุณศัพท์ (bersih, jujur) กลายเป็นคำนามนามธรรม — bersih → ke<u>bersih</u>an, jujur → ke<u>jujur</u>an</span></div>
+    </div>
+  </details>
+
+  <div class="thread" id="thread"></div>
+
+  <div class="summary" id="summary">
+    <h2 id="summaryTitle">Tahniah! 🎉</h2>
+    <div class="score" id="summaryScore">12 / 12</div>
+    <p id="summaryText">คุณเชื่อมโยง Kata Dasar → Imbuhan → Kata Nama Terbitan → ความหมาย ได้ครบทุกข้อแล้ว</p>
+    <button class="reset-btn" onclick="resetAll()">เริ่มใหม่อีกครั้ง</button>
+  </div>
+
+</div>
+
+<script>
+const DATA = [
+  {
+    root:"ajar", meaningRoot:"สอน", correct:["pengajar"],
+    display:"pengajar", meaning:"ผู้สอน / ครู",
+    type:"peng-", ruleTH:"ajar ขึ้นต้นด้วยสระ a จึงใช้ peng-",
+    common:{ "pelajar":"pelajar แปลว่า \"นักเรียน\" (ผู้ถูกสอน) ไม่ใช่ \"ผู้สอน\" — คำที่ต้องการคือ pengajar" }
+  },
+  {
+    root:"baca", meaningRoot:"อ่าน", correct:["pembaca"],
+    display:"pembaca", meaning:"ผู้อ่าน",
+    type:"pem-", ruleTH:"baca ขึ้นต้นด้วย b (เสียงก้อง) จึงคงตัว b ไว้และเติม m หน้า → pem-",
+  },
+  {
+    root:"kerja", meaningRoot:"ทำงาน", correct:["pekerja"],
+    display:"pekerja", meaning:"ผู้ใช้แรงงาน / คนงาน",
+    type:"pe- (ยกเว้น)", ruleTH:"kerja เป็นคำยกเว้น ไม่ใช้ pengerja แต่ใช้ pekerja ตามหลักภาษาที่ใช้กันจริง",
+    common:{ "pengerja":"kerja เป็นคำยกเว้น — แม้ขึ้นต้นด้วย k แต่ไม่ใช้ peng- ตามกฎทั่วไป คำที่ใช้จริงคือ pekerja" }
+  },
+  {
+    root:"kebun", meaningRoot:"สวน", correct:["pekebun"],
+    display:"pekebun", meaning:"ชาวสวน",
+    type:"pe- (ยกเว้น)", ruleTH:"kebun เป็นคำยกเว้นเช่นเดียวกับ kerja — ใช้ pekebun ไม่ใช่ pengebun",
+    common:{ "pengebun":"kebun เป็นคำยกเว้นเช่นเดียวกับ kerja — คำที่ใช้จริงคือ pekebun ไม่ใช่ pengebun" }
+  },
+  {
+    root:"makan", meaningRoot:"กิน", correct:["pemakan"],
+    display:"pemakan", meaning:"ผู้กิน / สิ่งที่กิน",
+    type:"pe-", ruleTH:"makan ขึ้นต้นด้วย m ซึ่งเป็นเสียงนาสิกอยู่แล้ว จึงเติมแค่ pe- ไม่ต้องเติมเสียงนาสิกซ้ำ",
+  },
+  {
+    root:"minum", meaningRoot:"ดื่ม", correct:["peminum"],
+    display:"peminum", meaning:"ผู้ดื่ม",
+    type:"pe-", ruleTH:"minum ขึ้นต้นด้วย m เช่นเดียวกับ makan จึงใช้ pe- เฉยๆ",
+  },
+  {
+    root:"lukis", meaningRoot:"วาดภาพ", correct:["pelukis"],
+    display:"pelukis", meaning:"จิตรกร",
+    type:"pe-", ruleTH:"lukis ขึ้นต้นด้วย l (เสียงลิ้นสั่น) จึงใช้ pe- โดยไม่เติมเสียงนาสิก",
+  },
+  {
+    root:"didik", meaningRoot:"อบรมสั่งสอน", correct:["pendidik"],
+    display:"pendidik", meaning:"นักการศึกษา / ผู้ให้การศึกษา",
+    type:"pen-", ruleTH:"didik ขึ้นต้นด้วย d (เสียงก้อง) จึงคงตัว d ไว้และเติม n หน้า → pen-",
+  },
+  {
+    root:"bangun", meaningRoot:"สร้าง / ตื่น", correct:["pembangun"],
+    display:"pembangun", meaning:"ผู้สร้าง / ผู้พัฒนา",
+    type:"pem-", ruleTH:"bangun ขึ้นต้นด้วย b (เสียงก้อง) จึงคงตัว b ไว้และเติม m หน้า → pem-",
+  },
+  {
+    root:"guna", meaningRoot:"ใช้", correct:["pengguna"],
+    display:"pengguna", meaning:"ผู้ใช้",
+    type:"peng-", ruleTH:"guna ขึ้นต้นด้วย g (เสียงก้อง) จึงคงตัว g ไว้และเติม ng หน้า → peng-",
+  },
+  {
+    root:"bersih", meaningRoot:"สะอาด", correct:["kebersihan"],
+    display:"kebersihan", meaning:"ความสะอาด",
+    type:"ke-...-an", ruleTH:"bersih เป็นคำคุณศัพท์ ไม่ใช่คำกริยา จึงไม่ใช้ pe- แบบผู้กระทำ แต่ใช้ ke-...-an เพื่อสร้างคำนามนามธรรม",
+    common:{ "pembersih":"pembersih (ผู้/สิ่งทำความสะอาด) ก็ถูกต้องในความหมายอื่น แต่คำนามนามธรรมที่แบบฝึกหัดนี้ต้องการคือ kebersihan (ความสะอาด)" }
+  },
+  {
+    root:"jujur", meaningRoot:"ซื่อสัตย์", correct:["kejujuran"],
+    display:"kejujuran", meaning:"ความซื่อสัตย์",
+    type:"ke-...-an", ruleTH:"jujur เป็นคำคุณศัพท์เช่นกัน จึงใช้ ke-...-an เพื่อสร้างคำนามนามธรรม ไม่มีรูป pe- ที่ใช้จริงสำหรับคำนี้",
+  },
+];
+
+let solvedCount = 0;
+
+function buildCards(){
+  const thread = document.getElementById('thread');
+  thread.innerHTML = '';
+  DATA.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = 'card-'+i;
+    card.innerHTML = `
+      <div class="node">${String(i+1).padStart(2,'0')}</div>
+      <div class="card-body">
+        <div class="q-row">
+          <div class="q-word">
+            <span class="root">${item.root}</span>
+            <span class="meaning">= ${item.meaningRoot}</span>
+          </div>
+          <span class="type-chip">${item.type}</span>
+        </div>
+        <div class="answer-row">
+          <input type="text" id="input-${i}" placeholder="พิมพ์คำตอบ..." autocomplete="off"
+                 onkeydown="if(event.key==='Enter'){checkAnswer(${i})}">
+          <button class="check" onclick="checkAnswer(${i})">ตรวจคำตอบ</button>
+        </div>
+        <button class="hint" onclick="toggleHint(${i})" id="hintBtn-${i}">💡 ต้องการคำใบ้?</button>
+        <div class="feedback" id="feedback-${i}"></div>
+      </div>
+    `;
+    thread.appendChild(card);
+  });
+}
+
+function toggleHint(i){
+  const fb = document.getElementById('feedback-'+i);
+  const item = DATA[i];
+  fb.className = 'feedback show yellow';
+  fb.innerHTML = `<span class="tag">💡 คำใบ้</span>${item.ruleTH}`;
+}
+
+function normalize(s){
+  return s.trim().toLowerCase().replace(/\s+/g,'');
+}
+
+function checkAnswer(i){
+  const item = DATA[i];
+  const input = document.getElementById('input-'+i);
+  const fb = document.getElementById('feedback-'+i);
+  const card = document.getElementById('card-'+i);
+  const val = normalize(input.value);
+
+  input.classList.remove('fb-green','fb-yellow','fb-red');
+  fb.classList.remove('green','yellow','red');
+
+  if (val === '') {
+    fb.className = 'feedback show red';
+    input.classList.add('fb-red');
+    fb.innerHTML = `<span class="tag">🔴 ยังไม่ได้ตอบ</span>ลองพิมพ์คำตอบก่อนกดตรวจนะครับ`;
+    return;
+  }
+
+  const alreadyCorrect = card.classList.contains('correct');
+
+  if (item.correct.includes(val)) {
+    input.classList.add('fb-green');
+    fb.className = 'feedback show green';
+    fb.innerHTML = `
+      <span class="tag">🟢 Tahniah! 🎉</span>
+      คุณเชื่อมโยง <b>${item.root}</b> (${item.meaningRoot}) → <b>${item.type}</b> → <b>${item.display}</b> → <b>${item.meaning}</b> ได้ถูกต้องครบทุกส่วนแล้ว!
+      <div class="formula">${item.root} + ${item.type} → ${item.display} = ${item.meaning}</div>
+    `;
+    if (!alreadyCorrect) {
+      card.classList.add('correct');
+      solvedCount++;
+      updateProgress();
+    }
+    return;
+  }
+
+  // check known common mistakes -> yellow
+  if (item.common && item.common[val]) {
+    input.classList.add('fb-yellow');
+    fb.className = 'feedback show yellow';
+    fb.innerHTML = `
+      <span class="tag">🟡 Hampir betul!</span>
+      ${item.common[val]}
+      <div class="formula">${item.root} → ${item.display} (${item.meaning})</div>
+    `;
+    return;
+  }
+
+  // generic "close" detection: contains the root and starts with pe/ke/me
+  const startsRight = /^(pe|ke|me)/.test(val);
+  const containsRoot = val.includes(item.root);
+
+  if (startsRight && containsRoot) {
+    input.classList.add('fb-yellow');
+    fb.className = 'feedback show yellow';
+    fb.innerHTML = `
+      <span class="tag">🟡 Hampir betul!</span>
+      ทิศทางถูกแล้ว แต่การเปลี่ยนเสียงยังไม่ตรง — ${item.ruleTH}
+      <div class="formula">${item.root} → ${item.display} (${item.meaning})</div>
+    `;
+    return;
+  }
+
+  // otherwise -> red, full walkthrough
+  input.classList.add('fb-red');
+  fb.className = 'feedback show red';
+  fb.innerHTML = `
+    <span class="tag">🔴 Belum tepat!</span>
+    <b>${item.display}</b> terbentuk daripada <b>${item.type}</b> + <b>${item.root}</b>.<br>
+    Kata dasarnya ialah <b>${item.root}</b> = ${item.meaningRoot} → คำนามที่ถูกต้องคือ <b>${item.display}</b> (${item.meaning}).
+    <div class="formula">${item.root} → ${item.display}</div>
+  `;
+}
+
+function updateProgress(){
+  const pct = Math.round((solvedCount / DATA.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${solvedCount} / ${DATA.length} ถูกต้อง`;
+
+  if (solvedCount === DATA.length) {
+    const summary = document.getElementById('summary');
+    document.getElementById('summaryScore').textContent = `${solvedCount} / ${DATA.length}`;
+    summary.classList.add('show');
+    summary.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+
+function resetAll(){
+  solvedCount = 0;
+  document.getElementById('summary').classList.remove('show');
+  buildCards();
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+buildCards();
+</script>
+</body>
+</html>
